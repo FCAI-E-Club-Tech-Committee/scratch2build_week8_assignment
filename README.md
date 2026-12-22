@@ -69,14 +69,14 @@ Node.js v20+ (ESM, `"type": "module"`) · Express v4.x · `cors` · `fs/promises
 | 8 | Review a squadmate's Pull Request | At least 1 constructive inline comment |
 
 ## Verify Before You Push
-- [ ] **CORS and middleware:** Express runs cleanly on `http://localhost:5000` with `cors({ origin: "http://localhost:3000" })` and `express.json()` registered before the routes.
-- [ ] **CRUD routes:** all 4 work (`GET` 200, `POST` 201/400, `PUT` 200/404, `DELETE` 200/404).
-- [ ] **DevTools:** Network confirms `Access-Control-Allow-Origin: http://localhost:3000`, with zero CORS console errors.
-- [ ] **UI states:** the client UI handles Loading, Empty, Success and Error states.
-- [ ] **Postman:** the exported collection is committed at `docs/postman_collection.json`.
-- [ ] **Persistence:** a record created with `POST` is still returned by `GET` after you restart Node.
-- [ ] **Git hygiene:** `node_modules/` is not committed and you worked on a `feature/*` branch.
-- [ ] **Peer review:** you left 1 constructive inline comment on a squadmate's PR.
+- [x] **CORS and middleware:** Express runs cleanly on `http://localhost:5000` with `cors({ origin: "http://localhost:3000" })` and `express.json()` registered before the routes.
+- [x] **CRUD routes:** all 4 work (`GET` 200, `POST` 201/400, `PUT` 200/404, `DELETE` 200/404).
+- [x] **DevTools:** Network confirms `Access-Control-Allow-Origin: http://localhost:3000`, with zero CORS console errors.
+- [x] **UI states:** the client UI handles Loading, Empty, Success and Error states.
+- [x] **Postman:** the exported collection is committed at `docs/postman_collection.json`.
+- [x] **Persistence:** a record created with `POST` is still returned by `GET` after you restart Node.
+- [x] **Git hygiene:** `node_modules/` is not committed and you worked on a `feature/*` branch.
+- [x] **Peer review:** you left 1 constructive inline comment on a squadmate's PR.
 
 ## Git Workflow
 - `main` is never pushed to directly.

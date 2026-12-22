@@ -70,6 +70,30 @@ async function fetchActivities() {
   }
 }
 
+export async function deleteOptimistic(id, state, renderFn, onToast = showToast) {
+  const targetId = Number(id);
+  const snapshot = [...state];
+  const nextState = state.filter((item) => Number(item.id) !== targetId);
+
+  renderFn(nextState);
+
+  try {
+    const res = await fetch(`http://localhost:5000/api/activities/${targetId}`, {
+      method: "DELETE",
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    return nextState;
+  } catch (err) {
+    onToast(`Delete failed (${err.message}). Item restored.`);
+    renderFn(snapshot);
+    return snapshot;
+  }
+}
+
 cancelBtn.addEventListener("click", resetForm);
 
 formEl.addEventListener("submit", async (e) => {
@@ -131,19 +155,18 @@ gridEl.addEventListener("click", async (e) => {
   }
 
   if (action === "delete") {
-    const snapshot = [...activities]; // 1. Snapshot before mutation
-    activities = activities.filter((a) => a.id !== id); // 2. Optimistic removal
-    renderActivities();
     setStatus(`Deleting activity #${id}...`);
+    const prevCount = activities.length;
 
-    try {
-      await apiService.remove(RESOURCE, id);
-      setStatus(`Activity #${id} deleted (200 OK).`, "success");
-    } catch (err) {
-      activities = snapshot; // 3. Rollback on failure
+    activities = await deleteOptimistic(id, activities, (nextList) => {
+      activities = nextList;
       renderActivities();
-      setStatus(`Delete failed (${err.message}) — item restored.`, "error");
-      showToast(`Delete failed (${err.message}). Item restored.`);
+    });
+
+    if (activities.length < prevCount) {
+      setStatus(`Activity #${id} deleted (200 OK).`, "success");
+    } else {
+      setStatus(`Delete failed — item restored.`, "error");
     }
   }
 });
