@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "FCAI Activity Portal API",
+    "description": "Scratch2Build Week 8 Assignment #8 — Full-Stack CRUD API collection covering all routes and 400/404 validation cases.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET All Activities (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities"]
+        }
+      }
+    },
+    {
+      "name": "POST Create Activity (201)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Test Activity\",\n  \"category\": \"Tech\",\n  \"seats\": 30\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities"]
+        }
+      }
+    },
+    {
+      "name": "POST Create Activity - Missing Title (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Activity (200)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Activity Title\",\n  \"category\": \"Tech\",\n  \"seats\": 45\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "1"]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Activity - Not Found (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Ghost Activity\",\n  \"category\": \"Tech\",\n  \"seats\": 20\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "999"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Activity (200)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "1"]
+        }
+      }
+    },
+    {
+      "name": "DELETE Activity - Not Found (404)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "999"]
+        }
+      }
+    }
+  ]
+}
