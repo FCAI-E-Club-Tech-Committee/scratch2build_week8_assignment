@@ -21,6 +21,19 @@
     },
     {
       "name": "POST Create Activity (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('activityId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
@@ -68,7 +81,7 @@
       "response": []
     },
     {
-      "name": "PUT Update Activity Status (200 OK)",
+      "name": "PUT Update Created Activity (200 OK)",
       "request": {
         "method": "PUT",
         "header": [
@@ -82,11 +95,50 @@
           }
         },
         "url": {
-          "raw": "http://localhost:5000/api/activities/1",
+          "raw": "http://localhost:5000/api/activities/{{activityId}}",
           "protocol": "http",
           "host": ["localhost"],
           "port": "5000",
-          "path": ["api", "activities", "1"]
+          "path": ["api", "activities", "{{activityId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT Non-Existent Activity (404 Not Found)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/activities/999999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "activities", "999999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Created Activity (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/activities/{{activityId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "activities", "{{activityId}}"]
         }
       },
       "response": []
@@ -97,14 +149,21 @@
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:5000/api/activities/999",
+          "raw": "http://localhost:5000/api/activities/999999",
           "protocol": "http",
           "host": ["localhost"],
           "port": "5000",
-          "path": ["api", "activities", "999"]
+          "path": ["api", "activities", "999999"]
         }
       },
       "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "activityId",
+      "value": "",
+      "type": "string"
     }
   ]
 }

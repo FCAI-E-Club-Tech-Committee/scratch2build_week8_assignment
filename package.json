@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node server/server.js",
     "server": "node server/server.js",
-    "client": "npx serve client -l 3000"
+    "client": "npx serve client -l 3000",
+    "start:server": "node server/server.js",
+    "start:client": "npx serve client -l 3000"
   },
   "dependencies": {
     "cors": "^2.8.5",
