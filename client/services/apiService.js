@@ -9,9 +9,17 @@ async function request(path, options = {}) {
     ...options,
   });
 
-  const data = await res.json().catch(() => ({}));
+  let data;
+  try {
+    data = await res.json();
+  } catch {
+    if (res.ok) {
+      throw new Error("Server returned an invalid JSON response");
+    }
+  }
+
   if (!res.ok) {
-    throw new Error(data.error || `HTTP ${res.status}`);
+    throw new Error((data && data.error) || `HTTP ${res.status}`);
   }
   return data;
 }
