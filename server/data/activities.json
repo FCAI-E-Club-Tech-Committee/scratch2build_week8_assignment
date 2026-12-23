@@ -1,12 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "FCAI Competitive Programming Bootcamp",
-    "category": "Tech",
-    "seats": 50,
-    "status": "open"
-  },
-  {
     "id": 2,
     "title": "UI/UX Design Systems Clinic",
     "category": "Design",
@@ -18,6 +11,13 @@
     "title": "Full-Stack CRUD Integration Sprint",
     "category": "Capstone",
     "seats": 40,
+    "status": "open"
+  },
+  {
+    "id": 4,
+    "title": "تتنتنت",
+    "category": "Tech",
+    "seats": 30,
     "status": "open"
   }
 ]
