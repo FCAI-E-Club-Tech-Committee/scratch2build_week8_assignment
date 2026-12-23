@@ -33,6 +33,16 @@ function resetForm() {
   cancelBtn.classList.add("hidden");
 }
 
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[ch]);
+}
+
 function renderActivities() {
   if (activities.length === 0) {
     gridEl.innerHTML = `<div class="card"><p>No activities found.</p></div>`;
@@ -44,15 +54,15 @@ function renderActivities() {
       (item) => `
       <article class="card">
         <h3 class="${item.status === "completed" ? "completed" : ""}">
-          #${item.id} — ${item.title}
+          #${escapeHtml(item.id)} — ${escapeHtml(item.title)}
         </h3>
-        <p class="meta">${item.category} &bull; ${item.seats} seats &bull; ${item.status}</p>
+        <p class="meta">${escapeHtml(item.category)} &bull; ${escapeHtml(item.seats)} seats &bull; ${escapeHtml(item.status)}</p>
         <div class="actions">
-          <button class="secondary" data-action="edit" data-id="${item.id}">Edit</button>
-          <button class="secondary" data-action="toggle" data-id="${item.id}">
+          <button class="secondary" data-action="edit" data-id="${escapeHtml(item.id)}">Edit</button>
+          <button class="secondary" data-action="toggle" data-id="${escapeHtml(item.id)}">
             ${item.status === "open" ? "Complete" : "Reopen"}
           </button>
-          <button class="danger" data-action="delete" data-id="${item.id}">Delete</button>
+          <button class="danger" data-action="delete" data-id="${escapeHtml(item.id)}">Delete</button>
         </div>
       </article>`
     )
@@ -61,11 +71,13 @@ function renderActivities() {
 
 async function fetchActivities() {
   setStatus("Loading activities from http://localhost:5000...");
+  gridEl.innerHTML = `<div class="card"><p>Loading activities...</p></div>`;
   try {
     activities = await apiService.getAll(RESOURCE);
     renderActivities();
     setStatus(`Loaded ${activities.length} activities (200 OK).`, "success");
   } catch (err) {
+    gridEl.innerHTML = `<div class="card"><p>Unable to load activities: ${escapeHtml(err.message)}</p></div>`;
     setStatus(`Failed to load activities: ${err.message}`, "error");
   }
 }
@@ -138,6 +150,9 @@ gridEl.addEventListener("click", async (e) => {
 
     try {
       await apiService.remove(RESOURCE, id);
+      if (Number(editIdInput.value) === id) {
+        resetForm();
+      }
       setStatus(`Activity #${id} deleted (200 OK).`, "success");
     } catch (err) {
       activities = snapshot; // 3. Rollback on failure

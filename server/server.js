@@ -7,13 +7,7 @@ const PORT = 5000;
 const DATA_URL = new URL("./data/activities.json", import.meta.url);
 
 // 1. CORS Middleware — mounted BEFORE routes
-app.use(
-  cors({
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type"],
-  })
-);
+app.use(cors({ origin: "http://localhost:3000" }));
 
 // 2. JSON Body Parser Middleware
 app.use(express.json());
