@@ -3,107 +3,94 @@
     "name": "Scratch2Build Week 8 - Assignment #8 Full-Stack CRUD API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [{ "key": "activityId", "value": "" }],
   "item": [
     {
       "name": "GET All Activities (200 OK)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities"]
-        }
-      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('Body is an array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ] } }],
+      "request": { "method": "GET", "header": [], "url": "http://localhost:5000/api/activities" },
       "response": []
     },
     {
       "name": "POST Create Activity (201 Created)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+        "const body = pm.response.json();",
+        "pm.test('Returns the new activity', () => {",
+        "  pm.expect(body.id).to.be.a('number');",
+        "  pm.expect(body.title).to.eql('Postman Integration Test');",
+        "});",
+        "pm.collectionVariables.set('activityId', body.id);"
+      ] } }],
       "request": {
         "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"title\": \"Postman Integration Test\",\n  \"category\": \"Tech\",\n  \"seats\": 45\n}",
-          "options": {
-            "raw": { "language": "json" }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities"]
-        }
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Postman Integration Test\",\n  \"category\": \"Tech\",\n  \"seats\": 45\n}", "options": { "raw": { "language": "json" } } },
+        "url": "http://localhost:5000/api/activities"
       },
       "response": []
     },
     {
-      "name": "POST Invalid Activity Missing Title (400 Bad Request)",
+      "name": "POST Missing Title (400 Bad Request)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 400', () => pm.response.to.have.status(400));",
+        "pm.test('Has error message', () => pm.expect(pm.response.json()).to.have.property('error'));"
+      ] } }],
       "request": {
         "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": { "language": "json" }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities"]
-        }
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{}", "options": { "raw": { "language": "json" } } },
+        "url": "http://localhost:5000/api/activities"
       },
       "response": []
     },
     {
-      "name": "PUT Update Activity Status (200 OK)",
+      "name": "PUT Update Activity (200 OK)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('Status field updated', () => pm.expect(pm.response.json().status).to.eql('completed'));"
+      ] } }],
       "request": {
         "method": "PUT",
-        "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"status\": \"completed\"\n}",
-          "options": {
-            "raw": { "language": "json" }
-          }
-        },
-        "url": {
-          "raw": "http://localhost:5000/api/activities/1",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities", "1"]
-        }
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "http://localhost:5000/api/activities/{{activityId}}"
       },
+      "response": []
+    },
+    {
+      "name": "PUT Non-Existent Activity (404 Not Found)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+        "pm.test('Has error message', () => pm.expect(pm.response.json()).to.have.property('error'));"
+      ] } }],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"completed\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "http://localhost:5000/api/activities/999999"
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Activity (200 OK)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+        "pm.test('Has confirmation message', () => pm.expect(pm.response.json()).to.have.property('message'));"
+      ] } }],
+      "request": { "method": "DELETE", "header": [], "url": "http://localhost:5000/api/activities/{{activityId}}" },
       "response": []
     },
     {
       "name": "DELETE Non-Existent Activity (404 Not Found)",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:5000/api/activities/999",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities", "999"]
-        }
-      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Status is 404', () => pm.response.to.have.status(404));",
+        "pm.test('Has error message', () => pm.expect(pm.response.json()).to.have.property('error'));"
+      ] } }],
+      "request": { "method": "DELETE", "header": [], "url": "http://localhost:5000/api/activities/999999" },
       "response": []
     }
   ]
