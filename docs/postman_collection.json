@@ -1,107 +1,252 @@
 {
   "info": {
-    "name": "Scratch2Build Week 8 - Assignment #8 Full-Stack CRUD API",
+    "_postman_id": "a8b9c0d1-e2f3-4a5b-8c9d-0e1f2a3b4c5d",
+    "name": "Scratch2Build Week 8 - Full-Stack CRUD API",
+    "description": "Assignment #8 Postman Collection covering CRUD operations, 400/404 error cases, and automated test assertions.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "createdId",
+      "value": "4",
+      "type": "string"
+    }
+  ],
   "item": [
     {
-      "name": "GET All Activities (200 OK)",
+      "name": "1. GET All Activities (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response is an array', function () {",
+              "    pm.expect(pm.response.json()).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
           "path": ["api", "activities"]
         }
       },
       "response": []
     },
     {
-      "name": "POST Create Activity (201 Created)",
+      "name": "2. POST Create Activity (201 Created)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 201', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "const json = pm.response.json();",
+              "pm.test('Created activity has id and title', function () {",
+              "    pm.expect(json).to.have.property('id');",
+              "    pm.expect(json.title).to.eql('Postman Automated Test Workshop');",
+              "});",
+              "pm.collectionVariables.set('createdId', json.id);"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"title\": \"Postman Integration Test\",\n  \"category\": \"Tech\",\n  \"seats\": 45\n}",
-          "options": {
-            "raw": { "language": "json" }
-          }
+          "raw": "{\n  \"title\": \"Postman Automated Test Workshop\",\n  \"category\": \"Workshop\",\n  \"seats\": 25\n}"
         },
         "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
           "path": ["api", "activities"]
         }
       },
       "response": []
     },
     {
-      "name": "POST Invalid Activity Missing Title (400 Bad Request)",
+      "name": "3. POST Create Activity - Missing Title (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Error message mentions title', function () {",
+              "    pm.expect(pm.response.json().error).to.include('title');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{}",
-          "options": {
-            "raw": { "language": "json" }
-          }
+          "raw": "{\n  \"title\": \"\",\n  \"category\": \"Tech\",\n  \"seats\": 20\n}"
         },
         "url": {
-          "raw": "http://localhost:5000/api/activities",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
+          "raw": "{{baseUrl}}/api/activities",
+          "host": ["{{baseUrl}}"],
           "path": ["api", "activities"]
         }
       },
       "response": []
     },
     {
-      "name": "PUT Update Activity Status (200 OK)",
+      "name": "4. PUT Update Activity (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Status updated to completed', function () {",
+              "    pm.expect(pm.response.json().status).to.eql('completed');",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "PUT",
         "header": [
-          { "key": "Content-Type", "value": "application/json", "type": "text" }
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"status\": \"completed\"\n}",
-          "options": {
-            "raw": { "language": "json" }
-          }
+          "raw": "{\n  \"title\": \"Postman Automated Test Workshop (Updated)\",\n  \"status\": \"completed\"\n}"
         },
         "url": {
-          "raw": "http://localhost:5000/api/activities/1",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities", "1"]
+          "raw": "{{baseUrl}}/api/activities/{{createdId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "{{createdId}}"]
         }
       },
       "response": []
     },
     {
-      "name": "DELETE Non-Existent Activity (404 Not Found)",
+      "name": "5. PUT Update Non-Existent Activity (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Ghost Activity\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/9999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "9999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. DELETE Activity (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "DELETE",
         "header": [],
         "url": {
-          "raw": "http://localhost:5000/api/activities/999",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "5000",
-          "path": ["api", "activities", "999"]
+          "raw": "{{baseUrl}}/api/activities/{{createdId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "{{createdId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "7. DELETE Non-Existent Activity (404 Not Found)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 404', function () {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/activities/9999",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "activities", "9999"]
         }
       },
       "response": []
