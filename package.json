@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "description": "Week 8 Assignment #8 — Full-Stack CRUD Application with CORS, JSON Persistence & Optimistic UI",
   "type": "module",
-  "scripts": {
+"scripts": {
     "start": "node server/server.js",
+    "start:server": "node server/server.js",
+    "start:client": "npx serve client -l 3000",
     "server": "node server/server.js",
     "client": "npx serve client -l 3000"
   },
