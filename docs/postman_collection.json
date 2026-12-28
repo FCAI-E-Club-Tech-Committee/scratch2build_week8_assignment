@@ -92,6 +92,45 @@
       "response": []
     },
     {
+      "name": "PUT Non-Existent Activity (404 Not Found)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json", "type": "text" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}",
+          "options": {
+            "raw": { "language": "json" }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/activities/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "activities", "999"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE Activity (200 OK)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/activities/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "activities", "1"]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "DELETE Non-Existent Activity (404 Not Found)",
       "request": {
         "method": "DELETE",

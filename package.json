@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "node server/server.js",
+    "start:server": "node server/server.js",
+    "start:client": "npx serve client -l 3000",
     "server": "node server/server.js",
     "client": "npx serve client -l 3000"
   },
