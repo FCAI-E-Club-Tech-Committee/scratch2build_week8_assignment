@@ -9,7 +9,7 @@ const DATA_URL = new URL("./data/activities.json", import.meta.url);
 // 1. CORS Middleware — mounted BEFORE routes
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000"],
+    origin: "http://localhost:3000",
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: ["Content-Type"],
   })
@@ -74,6 +74,9 @@ app.post("/api/activities", async (req, res, next) => {
 app.put("/api/activities/:id", async (req, res, next) => {
   try {
     const id = Number(req.params.id);
+    if (!SVGAnimatedNumberList.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid activity Id "});
+    }
     const { title, category, seats, status } = req.body || {};
 
     const activities = await loadActivities();
@@ -104,6 +107,9 @@ app.put("/api/activities/:id", async (req, res, next) => {
 app.delete("/api/activities/:id", async (req, res, next) => {
   try {
     const id = Number(req.params.id);
+    if (!SVGAnimatedNumberList.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid activity Id "});
+    }
     const activities = await loadActivities();
     const exists = activities.some((item) => item.id === id);
 
